@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://blswgv4tdcdx5"]
+
+[ext_resource type="Script" uid="uid://bbs3rpmfxa0dh" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://d0wuik1npw0yx" path="res://scripts/board.gd" id="2_board"]
+[ext_resource type="Script" uid="uid://cetcycp8wa60t" path="res://scripts/game_manager.gd" id="3_gm"]
+[ext_resource type="Script" uid="uid://dr4fxfh617hdl" path="res://scripts/decision_popup.gd" id="4_popup"]
+
+[node name="Main" type="Node2D" unique_id=78439363]
+script = ExtResource("1_main")
+
+[node name="Board" type="Node2D" parent="." unique_id=661697552]
+script = ExtResource("2_board")
+
+[node name="GameManager" type="Node" parent="." unique_id=1250069629]
+script = ExtResource("3_gm")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1346948735]
+position = Vector2(0, 256)
+
+[node name="DecisionPopup" type="CanvasLayer" parent="." unique_id=1623196422]
+script = ExtResource("4_popup")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=912675296]
+
+[node name="LogLabel" type="Label" parent="UI" unique_id=1576195260]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="RollButton" type="Button" parent="UI" unique_id=1563073967]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "ROLL"
+
+[node name="TimerLabel" type="Label" parent="UI" unique_id=1402566498]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="HintLabel" type="Label" parent="UI" unique_id=1769275266]
+offset_right = 40.0
+offset_bottom = 23.0
