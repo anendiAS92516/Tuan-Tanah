@@ -1,7 +1,7 @@
 class_name BoardArt extends Node2D
 
-const IMG_BOARD := "res://art/board.png"
-const IMG_BG := "res://art/background.png"
+const IMG_BOARD := "res://assets/board.png"
+const IMG_BG := "res://assets/background.png"
 const SLAB := 26.0
 const TILE_W := 128.0
 const TILE_H := 64.0

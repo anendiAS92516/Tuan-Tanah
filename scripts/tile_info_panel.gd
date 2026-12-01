@@ -9,6 +9,7 @@ var players: Array[Player] = []
 var tile_index := -1
 
 var _style: StyleBoxFlat
+var _panel: PanelContainer
 var _swatch: ColorRect
 var _title: Label
 var _body: VBoxContainer
@@ -24,21 +25,15 @@ func _ready() -> void:
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE   # klik di luar panel tembus ke papan
 	add_child(center)
 
-	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(SIZE, SIZE)
-	_style = StyleBoxFlat.new()
-	_style.bg_color = Color(0.08, 0.09, 0.14, 0.95)
-	_style.set_corner_radius_all(16)
-	_style.set_content_margin_all(16)
-	_style.set_border_width_all(5)
-	_style.shadow_size = 12
-	_style.shadow_color = Color(0, 0, 0, 0.5)
-	panel.add_theme_stylebox_override("panel", _style)
-	center.add_child(panel)
+	_panel = PanelContainer.new()
+	_panel.custom_minimum_size = Vector2(SIZE, SIZE)
+	_style = UIStyle.panel_style(Color.WHITE, 16, 16, 5, 12, Color(0.08, 0.09, 0.14, 0.95))
+	_panel.add_theme_stylebox_override("panel", _style)
+	center.add_child(_panel)
 
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
-	panel.add_child(v)
+	_panel.add_child(v)
 
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 10)
@@ -51,10 +46,7 @@ func _ready() -> void:
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_title.clip_text = true
 	head.add_child(_title)
-	var close := Button.new()
-	close.text = "X"
-	close.focus_mode = Control.FOCUS_NONE
-	close.custom_minimum_size = Vector2(40, 40)
+	var close := UIStyle.make_button("X", Vector2(40, 40), UIStyle.GRAY, 18)
 	close.pressed.connect(hide_panel)
 	head.add_child(close)
 
@@ -75,6 +67,7 @@ func show_tile(i: int) -> void:
 	tile_index = i
 	refresh()
 	show()
+	UIStyle.pop_in(_panel, 0.2)
 
 func hide_panel() -> void:
 	hide()

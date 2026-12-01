@@ -34,7 +34,7 @@ var tiles: Array[BoardTile] = []
 var labels: Array[Label] = []
 var buildings: Array[BuildingView] = []
 var highlights: Array[Polygon2D] = []
-var art_mode := false   # true bila res://art/board.png tersedia
+var art_mode := true
 
 # ---- mode memilih petak dengan klik ----
 var picking := false

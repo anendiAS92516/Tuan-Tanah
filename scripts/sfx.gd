@@ -62,7 +62,7 @@ func play(sound_name: String) -> void:
 # ---------- file audio buatan sendiri (opsional) ----------
 func _find_file(base: String) -> String:
 	for ext in ["ogg", "wav", "mp3"]:
-		var path := "res://audio/%s.%s" % [base, ext]
+		var path := "res://assets/audio/%s.%s" % [base, ext]
 		if ResourceLoader.exists(path):
 			return path
 	return ""

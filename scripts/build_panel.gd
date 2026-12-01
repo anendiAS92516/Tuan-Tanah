@@ -19,6 +19,8 @@ var _remaining := 0.0
 var _timeout := 0.0
 
 var _style: StyleBoxFlat
+var _dim: ColorRect
+var _panel: PanelContainer
 var _swatch: ColorRect
 var _title: Label
 var _sub: Label
@@ -38,31 +40,23 @@ var _skip: Button
 
 func _ready() -> void:
 	layer = 9
-	var dim := ColorRect.new()
-	dim.color = Color(0, 0, 0, 0.45)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)   # menahan klik ke papan
-	add_child(dim)
+	_dim = UIStyle.dim(0.45)   # menahan klik ke papan
+	add_child(_dim)
 
 	var center := CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(center)
 
-	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(WIDTH, 0)
-	_style = StyleBoxFlat.new()
-	_style.bg_color = Color(0.08, 0.09, 0.14, 0.96)
-	_style.set_corner_radius_all(16)
-	_style.set_content_margin_all(18)
-	_style.set_border_width_all(5)
-	_style.shadow_size = 14
-	_style.shadow_color = Color(0, 0, 0, 0.55)
-	panel.add_theme_stylebox_override("panel", _style)
-	center.add_child(panel)
+	_panel = PanelContainer.new()
+	_panel.custom_minimum_size = Vector2(WIDTH, 0)
+	_style = UIStyle.panel_style(Color.WHITE)
+	_panel.add_theme_stylebox_override("panel", _style)
+	center.add_child(_panel)
 
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
-	panel.add_child(v)
+	_panel.add_child(v)
 
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 10)
@@ -105,6 +99,7 @@ func _ready() -> void:
 	_bar = ProgressBar.new()
 	_bar.show_percentage = false
 	_bar.custom_minimum_size = Vector2(0, 10)
+	UIStyle.style_bar(_bar, Color("ec2f9a"))
 	v.add_child(_bar)
 	_time_lbl = Label.new()
 	_time_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -170,10 +165,8 @@ func ask(p: Player, tile: BoardTile, mode: String, mandatory: int, start_level: 
 	_sync()
 	_active = true
 	show()
-	for c in get_children():
-		if c is CanvasItem:
-			c.modulate.a = 0.0
-			create_tween().tween_property(c, "modulate:a", 1.0, 0.18)
+	UIStyle.fade_in(_dim)
+	UIStyle.pop_in(_panel)
 	var result: int = await decided
 	hide()
 	return result
@@ -289,21 +282,7 @@ func _pair(grid: GridContainer, caption: String) -> Label:
 	return b
 
 func _style_btn(b: Button, size: Vector2, base: Color, hover: Color, pressed: Color) -> void:
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = size
-	b.add_theme_font_size_override("font_size", 20)
-	for key in ["font_color", "font_hover_color", "font_pressed_color"]:
-		b.add_theme_color_override(key, Color.WHITE)
-	b.add_theme_color_override("font_disabled_color", Color(0.7, 0.7, 0.75))
-	var cols := {"normal": base, "hover": hover, "pressed": pressed,
-			"disabled": Color(0.3, 0.3, 0.36)}
-	for key in cols:
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = cols[key]
-		sb.set_corner_radius_all(27)
-		sb.set_border_width_all(3)
-		sb.border_color = Color(0.5, 0.5, 0.56) if key == "disabled" else Color.WHITE
-		b.add_theme_stylebox_override(key, sb)
+	UIStyle.style_button(b, size, [base, hover, pressed], 20)
 
 func _tile_color(t: BoardTile) -> Color:
 	if t.type == BoardTile.Type.PROPERTY:

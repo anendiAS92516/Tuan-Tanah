@@ -72,7 +72,7 @@ func _ready() -> void:
 	credits_box = _make_box(center)
 	credits_box.add_child(_title("Credits", 40))
 	var txt := Label.new()
-	txt.text = "Game dan kode: (nama Anda)\nDibuat dengan Godot Engine\n\nTerinspirasi dari permainan papan bergaya Monopoli."
+	txt.text = "Game dan kode: Anendi Abdillah Syam\nDibuat dengan Godot Engine\n\nTerinspirasi dari permainan papan bergaya Monopoli."
 	txt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	txt.add_theme_font_size_override("font_size", 22)
 	credits_box.add_child(txt)

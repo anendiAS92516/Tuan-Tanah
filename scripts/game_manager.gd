@@ -652,7 +652,8 @@ func _decide(p: Player, text: String, options: Array, ai_choice: int,
 		return ai_choice
 	if timeout_choice < 0:
 		timeout_choice = ai_choice
-	return await popup.ask("%s\n%s" % [p.player_name, text], options, seconds, timeout_choice)
+	return await popup.ask("%s\n%s" % [p.player_name, text], options, seconds, timeout_choice,
+			p.color)
 
 func _pick(p: Player, text: String, candidates: Array[int], ai_choice: int,
 		optional := false) -> int:

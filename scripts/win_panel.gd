@@ -36,10 +36,7 @@ var _time_lbl: Label
 
 func _ready() -> void:
 	layer = 20
-	var dim := ColorRect.new()
-	dim.color = Color(0, 0, 0, 0.62)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)   # menahan klik ke papan
-	add_child(dim)
+	add_child(UIStyle.dim(0.62))   # menahan klik ke papan
 
 	var center := CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -163,20 +160,6 @@ func _cell(text: String, color: Color, align: HorizontalAlignment = HORIZONTAL_A
 	_grid.add_child(l)
 
 func _btn(parent: Control, text: String, index: int, base: Color, hover: Color, pressed: Color) -> void:
-	var b := Button.new()
-	b.text = text
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(190, 56)
-	b.add_theme_font_size_override("font_size", 20)
-	for key in ["font_color", "font_hover_color", "font_pressed_color"]:
-		b.add_theme_color_override(key, Color.WHITE)
-	var cols := {"normal": base, "hover": hover, "pressed": pressed}
-	for key in cols:
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = cols[key]
-		sb.set_corner_radius_all(28)
-		sb.set_border_width_all(3)
-		sb.border_color = Color.WHITE
-		b.add_theme_stylebox_override(key, sb)
+	var b := UIStyle.make_button(text, Vector2(190, 56), [base, hover, pressed], 20)
 	b.pressed.connect(func(): chosen.emit(index))
 	parent.add_child(b)
